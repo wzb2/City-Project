@@ -1,0 +1,118 @@
+[gd_scene load_steps=6 format=3 uid="uid://cervjeg3doak3"]
+
+[ext_resource type="Script" uid="uid://dql8l263yuc7c" path="res://scripts/menu.gd" id="1_yqeox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqeox"]
+bg_color = Color(0.117647, 0.117647, 0.117647, 0.823529)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhnvy"]
+content_margin_left = 30.0
+bg_color = Color(0.190762, 0.190762, 0.190762, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjb58"]
+content_margin_left = 30.0
+bg_color = Color(0.117647, 0.117647, 0.117647, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_con2f"]
+content_margin_left = 30.0
+bg_color = Color(0.117647, 0.117647, 0.117647, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Menu" type="CanvasLayer"]
+script = ExtResource("1_yqeox")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqeox")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -339.0
+offset_top = -287.0
+offset_right = 339.0
+offset_bottom = 287.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ReturnButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Exit Menu"
+
+[node name="MainBeaconVisibilityButton" type="CheckButton" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vjb58")
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+button_pressed = true
+text = "Show Main Beacons"
+
+[node name="MainBeaconBeamVisibilityButton2" type="CheckButton" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vjb58")
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+button_pressed = true
+text = "Show Main Beacon Beams"
+
+[node name="ExtraBeaconVisibilityButton3" type="CheckButton" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vjb58")
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+button_pressed = true
+text = "Show Extra Beacons"
+
+[node name="EtraBeaconBeamVisibilityButton4" type="CheckButton" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vjb58")
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+button_pressed = true
+text = "Show Extra Beacon Beams"
+
+[node name="QuitButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+
+[connection signal="pressed" from="Panel/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
+[connection signal="toggled" from="Panel/VBoxContainer/MainBeaconVisibilityButton" to="." method="_on_main_beacon_visibility_button_toggled"]
+[connection signal="toggled" from="Panel/VBoxContainer/MainBeaconBeamVisibilityButton2" to="." method="_on_main_beacon_beam_visibility_button_2_toggled"]
+[connection signal="toggled" from="Panel/VBoxContainer/ExtraBeaconVisibilityButton3" to="." method="_on_extra_beacon_visibility_button_3_toggled"]
+[connection signal="toggled" from="Panel/VBoxContainer/EtraBeaconBeamVisibilityButton4" to="." method="_on_etra_beacon_beam_visibility_button_4_toggled"]
+[connection signal="pressed" from="Panel/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

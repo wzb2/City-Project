@@ -1,0 +1,92 @@
+[gd_scene load_steps=6 format=3 uid="uid://c2dwtf6opygco"]
+
+[ext_resource type="Script" uid="uid://c14qi3jnabr0q" path="res://scripts/beacon.gd" id="1_vstb5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2txt"]
+resource_local_to_scene = true
+render_priority = 1
+transparency = 1
+albedo_color = Color(0.0627451, 1, 0.992157, 0.392157)
+emission_enabled = true
+emission = Color(0.0615136, 1, 0.993653, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0b4ue"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 2000.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vstb5"]
+viewport_path = NodePath("Sprite3D/SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r25yp"]
+bg_color = Color(0.00784314, 0.00784314, 0.00784314, 0.811765)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Beacon" type="Node3D"]
+script = ExtResource("1_vstb5")
+description = "Description sahgius UIFAhs I 9FUY AU Fy98 98fP  gh98zes8u  ge8 0 90g 0yw  0gqey w0yy w08y  gwyg80 y08 fadhiifj. "
+color = Color(0.0627451, 1, 0.992157, 0.564706)
+
+[node name="BeaconMesh" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1000, 0)
+material_override = SubResource("StandardMaterial3D_f2txt")
+mesh = SubResource("CylinderMesh_0b4ue")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1.50466, 0, 0, 0, 1.70852, 0, 0, 0, 1, 0, 9.71815, 0)
+billboard = 1
+render_priority = 1
+texture = SubResource("ViewportTexture_vstb5")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D"]
+transparent_bg = true
+size = Vector2i(600, 400)
+
+[node name="Panel" type="Panel" parent="Sprite3D/SubViewport"]
+offset_right = 600.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r25yp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Sprite3D/SubViewport/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -283.5
+offset_top = -177.5
+offset_right = 283.5
+offset_bottom = 177.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Sprite3D/SubViewport/Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.927782, 0.97951, 0.801073, 1)
+theme_override_font_sizes/font_size = 20
+text = "Title"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Sprite3D/SubViewport/Panel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+text = "Description fuoih riohioghwuio j  thowihrjg awr gh0wjg wa 0t9w8 iegop giwhao ugiwop y"
+autowrap_mode = 2
+
+[node name="MathLabel" type="Label" parent="Sprite3D/SubViewport/Panel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.823529, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+autowrap_mode = 2

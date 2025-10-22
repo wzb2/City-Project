@@ -1,0 +1,297 @@
+[gd_scene load_steps=19 format=4 uid="uid://dcb6u1gk4fq5c"]
+
+[ext_resource type="Script" uid="uid://wa60kgw1nml0" path="res://scripts/player.gd" id="1_vonw3"]
+[ext_resource type="PackedScene" uid="uid://b2wbc4d24vuf0" path="res://scenes/simplified_and_split_game_map.glb" id="2_0b4ue"]
+[ext_resource type="Material" uid="uid://d33b7fqrpf467" path="res://materials/map_material.tres" id="3_f2txt"]
+[ext_resource type="Material" uid="uid://cob6ruk2qqtji" path="res://materials/cool_water.tres" id="3_oi3di"]
+[ext_resource type="PackedScene" uid="uid://c2dwtf6opygco" path="res://scenes/beacon.tscn" id="4_0b4ue"]
+[ext_resource type="LightmapGIData" uid="uid://ceer2dr6jemut" path="res://scenes/level.lmbake" id="6_1ainy"]
+[ext_resource type="PackedScene" uid="uid://18vmofyxynid" path="res://scenes/hud.tscn" id="7_klq6b"]
+[ext_resource type="PackedScene" uid="uid://lwkugtwudxvi" path="res://scenes/intro.tscn" id="8_b121j"]
+[ext_resource type="PackedScene" uid="uid://cervjeg3doak3" path="res://scenes/menu.tscn" id="9_8c41q"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_oi3di"]
+sky_material = SubResource("ProceduralSkyMaterial_vonw3")
+
+[sub_resource type="Environment" id="Environment_0b4ue"]
+background_mode = 2
+sky = SubResource("Sky_oi3di")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_0b4ue"]
+lightmap_size_hint = Vector2i(674, 536)
+add_uv2 = true
+size = Vector3(100, 3, 34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f2txt"]
+lightmap_size_hint = Vector2i(381, 283)
+add_uv2 = true
+size = Vector3(49.5, 3, 26)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1ainy"]
+lightmap_size_hint = Vector2i(1402, 1350)
+_surfaces = [{
+"aabb": AABB(-30, -1.5, -16, 60, 3, 32),
+"attribute_data": PackedByteArray("AACAPwAAgD/SwDA9eVZ0PwAAgD8AAAAA0sAwPbrnfz+CbYY+AAAAABGlLD+6538/AACAPwAAgD+h6H8/cF4NPwAAgD8AAAAAoeh/P8aHnj0AAAAAAAAAADTFdD/Gh549G5srPgAAgD/WWVI7DWZfPwAAgD8AAAAArR5cP75u9D4AAAAAAAAAAK0eXD/WxHM/gm2GPgAAgD8RpSw/eVZ0PwAAAAAAAIA/NMV0P3BeDT8AAIA/AAAAAFXOZz9I1nk/AAAAAAAAAABVzmc/HbywPQAAgD8AAIA/6apcP0jWeT8AAIA/AACAP4b6ujlFLsI5AAAAAAAAAACzY1s/eUvzPgAAAAAAAIA/hvq6OXlL8z4AAIA/P8k8P+6YaT6+bvQ+AAAAAAAAgD/WWVI71sRzPwAAAAAAAIA/6apcPx28sD0AAIA/AAAAAPg4dD9Ask4+AAAAABubKz6RWmg/5Z2LPgAAgD8bmys+65FzP9mNiz4AAIA/gm2GPtHPIT9FLsI5AAAAAAAAAACfAWk/V9JOPhubKz4AAAAAs2NbP+WNyj4="),
+"format": 34359742519,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgAAgAJAAAABQAKAAMACwAMAA0ADgAPABAABwAGABEACAASAAYADAATAA0AFAAVABYAFwAPAA4AFAAYABUAGQAPABcA"),
+"material": ExtResource("3_f2txt"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("AADwwQAAwD8AAIDBAADwwQAAwL8AAIDBq/JjQQAAwL8AAIDBAADwwQAAwL8AAIBBAADwwQAAwL8AAIDBAADwwQAAwD8AAIDBAADwQQAAwL9yMipBAADwwQAAwL8AAIDBAADwwQAAwL8AAIBBq/JjQQAAwD8AAIDBAADwwQAAwD8AAIBBAADwwQAAwD8AAIBBAADwQQAAwD8AAIBBAADwwQAAwL8AAIBBAADwwQAAwD8AAIDBAADwQQAAwD8AAIBBAADwwQAAwD8AAIBBq/JjQQAAwL8AAIDBAADwQQAAwL8AAIBBAADwQQAAwL8AAIBBAADwQQAAwL8AAIBBAADwQQAAwD9yMipBAADwQQAAwL9yMipBq/JjQQAAwD8AAIDBAADwQQAAwD8AAIBBAADwQQAAwD9yMipB/////wAA/z//////AAD/P/////8AAP8/AAAAgP9//n8AAACA/3/+fwAAAID/f/5/AIAAAP//AAAAgAAA//8AAACAAAD//wAA/////wAA/z8AAACA/3/+f/9//38AAP8//3//fwAA/z//f/9/AAD/PwCA/////wAAAID/////AAAAgP////8AAACAAAD//wAAAIAAAP//AAD/f/9/AAD/P///AID/f/5///8AgP9//n///wCA/3/+fwCA/////wAA//8AgP9//n8AgP////8AAA==")
+}, {
+"aabb": AABB(14.2467, -1.5, -16, 15.7533, 3, 26.6373),
+"attribute_data": PackedByteArray("AAAAPkLuvD2fAWk/pGU8PwAAYD9C7rw9+Dh0P59dPD8AAGA/T5BJP+uRcz/ZjYs+AAAAPk+QST+RWmg/5Z2LPg=="),
+"format": 34359742519,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAACAAMA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("q/JjQQAAwD8AAIDBq/JjQQAAwL8AAIDBAADwQQAAwL9yMipBAADwQQAAwD9yMipB//+Qr/9/AID//5Cv/38AgP//kK//fwCA//+Qr/9/AIA=")
+}]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0b4ue"]
+size = Vector2(500, 426.5)
+center_offset = Vector3(253, 0, -216.25)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1ainy"]
+size = Vector2(10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_n6hdu"]
+size = Vector2(5, 22)
+
+[node name="Level" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_volumetric_fog_energy = 0.0
+light_bake_mode = 1
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0b4ue")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.501, 17.5574, -124)
+script = ExtResource("1_vonw3")
+
+[node name="simplified_and_split_game_map" parent="." instance=ExtResource("2_0b4ue")]
+
+[node name="game_map_mesh_10" parent="simplified_and_split_game_map" index="0"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_6" parent="simplified_and_split_game_map" index="1"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_7" parent="simplified_and_split_game_map" index="2"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_11" parent="simplified_and_split_game_map" index="3"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_15" parent="simplified_and_split_game_map" index="4"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_14" parent="simplified_and_split_game_map" index="5"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_3" parent="simplified_and_split_game_map" index="6"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_2" parent="simplified_and_split_game_map" index="7"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_1" parent="simplified_and_split_game_map" index="8"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_9" parent="simplified_and_split_game_map" index="9"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_5" parent="simplified_and_split_game_map" index="10"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_13" parent="simplified_and_split_game_map" index="11"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_16" parent="simplified_and_split_game_map" index="12"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_8" parent="simplified_and_split_game_map" index="13"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_12" parent="simplified_and_split_game_map" index="14"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_4" parent="simplified_and_split_game_map" index="15"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="simplified_and_split_game_map"]
+transform = Transform3D(0.509041, 0, 0.860742, 0, 1, 0, -0.860742, 0, 0.509041, 133.305, 1.1, -152.807)
+mesh = SubResource("BoxMesh_0b4ue")
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="simplified_and_split_game_map"]
+transform = Transform3D(0.509041, 0, 0.860742, 0, 1, 0, -0.860742, 0, 0.509041, 63.2416, 1.1, -183.327)
+mesh = SubResource("BoxMesh_f2txt")
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="simplified_and_split_game_map"]
+transform = Transform3D(-0.860742, 0, 0.509041, 0, 1, 0, -0.509041, 0, -0.860742, 23.409, 1.1, -196.878)
+mesh = SubResource("ArrayMesh_1ainy")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+material_override = ExtResource("3_oi3di")
+mesh = SubResource("PlaneMesh_0b4ue")
+
+[node name="Water2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.807331, 0, -0.590099, 0, 1, 0, 0.590099, 0, 0.807331, 244.015, 3, -342.695)
+material_override = ExtResource("3_oi3di")
+mesh = SubResource("PlaneMesh_1ainy")
+
+[node name="Water3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.731901, 0, 0.681411, 0, 1, 0, -0.681411, 0, 0.731901, 242.435, 3.7, -323.146)
+material_override = ExtResource("3_oi3di")
+mesh = SubResource("PlaneMesh_n6hdu")
+
+[node name="Beacons" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.307, 0, -144.854)
+
+[node name="Main" type="Node3D" parent="Beacons"]
+
+[node name="Beacon1" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 259.338, 0, -66.54)
+title = "Gardens by the Bay"
+description = "Gardens by the Bay is a stunning, popular garden with massive tree-like structures located on the Singapore Marina, where nature combines with some of the world's most impressive architecture. The design was inspired by an orchid, specifically Singapore's national flower, the Vanda 'Miss Joaquim', and also draws inspiration from the massive Karri trees of Australia. The park is also equipped with advanced infrastructure for managing energy, water, and waste, highlighting sustainability. This stunning combination of nature and architecture makes it a popular tourist attraction, bringing in 14 million visitors annually. The night makes this environment even better when the whole thing lights up, making it a spectacle you just have to see. "
+math = "To end location: 7.264 km, -104.061° bearing
+To next location: 0.702 km, -90.362° bearing"
+color = Color(1, 0, 0, 0.392157)
+
+[node name="Label3D" type="Label3D" parent="Beacons/Main/Beacon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5184, 0)
+billboard = 2
+render_priority = 1
+outline_render_priority = 0
+text = "Start of Main Walking Tour"
+font_size = 400
+outline_size = 120
+
+[node name="Beacon2" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 234.351, 0, -63.01)
+title = "Marina Bay Waterfront Promenade"
+description = "The Central region of Singapore is home to the main port of Singapore, making it a hub for business. Additionally, its position by the ocean makes it a great place for its numerous parks and walking paths. One of these paths is the Marina Bay Waterfront Promenade, which has gorgeous views of the city skyline. From this path, you can also see the city's famous Merlion Park. The region is also home to several interesting architectural pieces, including the Marina Bay Hotel and the art and science museum, both of which boldly differentiate themselves from surrounding buildings with their distinctive shapes and nighttime lighting. These sights can be seen from many paths around the region, but the best spot is reportedly the waterfront promenade. "
+math = "To previous location: 0.702 km, 89.638° bearing
+To next location: 0.499 km, -125.322° bearing"
+color = Color(1, 0, 0, 0.392157)
+
+[node name="Beacon3" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 218.802, 0, -54.4861)
+title = "Central Area"
+description = "This map is of the central region of Singapore. The absolute location is 1.27892°N latitude, 103.85361°E longitude. Singapore is an island city-state off the southern coast of Malaysia. The central region of Singapore is on the south side of the island. 
+Location describes where something is. Absolute location is the exact coordinates of the city, while relative location is where the city is relative to its surroundings. The relative location of the central region of Singapore makes it extremely important to the economy, as being on the south coast provides easy access to major shipping routes through the Singapore Strait and positions it to be Singapore’s center of maritime trade. "
+math = "To previous location: 0.499 km, 54.678° bearing
+To next location: 1.08 km, -74.56° bearing"
+color = Color(1, 0, 0, 0.392157)
+
+[node name="Beacon4" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.655, 0, -64.3753)
+title = "Buddah Tooth Relic Temple"
+description = "The Buddha Tooth Relic Temple is an amazing place to visit. It is the home of two museums filled with stories about people and traditions. It is also home to a sacred relic that was removed from the Buddha's funeral tomb, and according to the legends, holds blessings and power. There are about 3.6 million annual visitors as well. This is a great place to learn about Buddhist culture and see the artifacts that surround it. "
+math = "To previous location: 1.08 km, 105.44° bearing
+To next location: 3.865 km, -94.117° bearing"
+color = Color(1, 0, 0, 0.392157)
+
+[node name="Beacon5" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5237, 0, -54.4135)
+title = "Southern Ridges"
+description = "Southern Ridges is a 10 km area filled with parks and trails with amazing views. It is known for the Henderson Waves, the highest pedestrian bridge in Singapore. There are very innovative designs of bridges that do a good job of bringing high-quality architecture and combining it with nature. The wildlife is very diverse here as well. Squirrels, sunbirds, doves, lizards, and a lot of other species live in the Southern Ridges. In total, it is 3 parks all connected, which are Mount Faber, Telok Blangah Hill Park, and Kent Ridge Park. "
+math = "To previous location: 3.865 km, 85.883° bearing
+To next location: 1.811 km, -144.914° bearing"
+color = Color(1, 0, 0, 0.392157)
+
+[node name="Beacon6" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+title = "Labrador Jetty (View of Port Singapore)"
+description = "Labrador Jetty is a fishing pier in the Labrador Nature reserve, off the southern coast of Singapore. It provides a good view of the ocean and the Port of Singapore. 
+The Port of Singapore is ranked as the top maritime capital in the world and is an economic driver for the nation. Movement involves the travel of people, goods, and ideas. The Port of Singapore has facilitated the movement of people and goods for over 700 years, and now transships a fifth of the world’s shipping containers. With Singapore having few natural resources, the economy is based on trade, and the port and movement of goods that it facilitates are critical to the nation’s economy. "
+math = "To previous location: 1.811 km, 35.086° bearing
+To start location: 7.264 km, 75.939° bearing"
+color = Color(1, 0, 0, 0.392157)
+
+[node name="Label3D" type="Label3D" parent="Beacons/Main/Beacon6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5184, 0)
+billboard = 2
+render_priority = 1
+outline_render_priority = 0
+text = "End of Main Walking Tour"
+font_size = 400
+outline_size = 120
+
+[node name="Extra" type="Node3D" parent="Beacons"]
+
+[node name="Beacon1" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.941, 0, -59.7478)
+title = "Maxwell Food Centre"
+description = "The Maxwell Food Centre offers an authentic chinatown dining experience, with hawker stands featuring food such as dim sum, congee, fish, Hainan chicken rice, and more. It is also near several tourist attractions including the Buddah Tooth Relic Temple and the Chinatown Street Market. "
+main = false
+
+[node name="Beacon2" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.1001, 0, -22.4997)
+title = "Singapore Cable Car (Mount Faber Station)"
+description = "The Singapore cable car offers very good views of the city and harbour, and goes to and from Mount Faber and Sentosa Island. The Mount Faber line features chrome-finished cabins with glass floors designed specifically for Singapore Cable Car. There are also several dining options near the stops. "
+main = false
+
+[node name="Beacon3" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.99992, 0, -3.39105)
+title = "Labrador Nature Reserve"
+description = "Labrador Nature Reserve is a calm and relaxing place that offers both nature and historical sites to explore. More than 70 kinds of birds have been recorded here, and over 11 species of butterflies have been seen. The shore is also home to different kinds of coral and crabs. One historical site in the nature reserve is a British fort that was first constructed in the 1890s. It was used during World War 2 to defend the coast and provide shelter for soldiers fighting against the Japanese invasion. "
+main = false
+
+[node name="Beacon4" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.4838, 0, -151.007)
+title = "Museum of Ice Cream"
+description = "The Singapore Museum of Ice Cream is an almost entirely pink building containing lots of ice cream and facts about ice cream. Inside, you can eat unlimited ice cream of a variety of interesting flavors. "
+main = false
+
+[node name="Beacon5" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.8222, 0, -196.883)
+title = "Singapore Botanic Gardens"
+description = "Singapore Botanic Gardens is an 82-hectare botanical garden with sculptures, lakes, and a variety of tropical trees. The garden is 166 years old and is the only botanical garden on the UNESCO World Heritage List. The garden contanins over 10,000 species of plants. It also contains the National Orchid Garden, with a collection of 1,200 orchid species and 2,000 hybrids. "
+main = false
+
+[node name="Beacon6" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.027, 0, 63.6291)
+title = "Serapong Golf Course"
+description = "Serapong Golf Course is a golf course on Sentosa Island. It was voted as the world’s best golf course in 2023, and asia’s Best golf course in 2024. There are several nearby things to see on the island, including Fort Serapong, an abandoned fort. There are also a couple of nearby beaches and resteraunts. "
+main = false
+
+[node name="Beacon7" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.879, 0, -126.978)
+title = "National Museum of Singapore"
+description = "The National Museum of Singapore is a museum with many exhibits. It showcases Singaporean arts and culture, and it provides insight into Sinagpore's 700 years of history. The building itself features classical and modern architecture. "
+main = false
+
+[node name="LightmapGI" type="LightmapGI" parent="."]
+quality = 0
+bounces = 0
+use_denoiser = false
+texel_scale = 0.5
+light_data = ExtResource("6_1ainy")
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player", "menu") instance=ExtResource("7_klq6b")]
+player = NodePath("../Camera3D")
+menu = NodePath("../Menu")
+
+[node name="Intro" parent="." instance=ExtResource("8_b121j")]
+
+[node name="Menu" parent="." instance=ExtResource("9_8c41q")]
+visible = false
+
+[editable path="simplified_and_split_game_map"]

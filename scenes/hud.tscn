@@ -1,0 +1,123 @@
+[gd_scene load_steps=8 format=3 uid="uid://18vmofyxynid"]
+
+[ext_resource type="Script" uid="uid://1kynm611w6yf" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://da5cijsel8ka1" path="res://button.png" id="2_oo0fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahhtf"]
+size = Vector2(95, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oo0fn"]
+size = Vector2(95, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ysmq"]
+size = Vector2(95, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fi6k"]
+size = Vector2(95, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uo2fv"]
+size = Vector2(350, 95)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_ahhtf")
+
+[node name="MoveButtons" type="Node2D" parent="."]
+position = Vector2(148, 410)
+
+[node name="Control" type="Control" parent="MoveButtons"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -95.0
+offset_top = -95.0
+offset_right = 190.0
+offset_bottom = 190.0
+
+[node name="TouchScreenButtonW" type="TouchScreenButton" parent="MoveButtons"]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(0, -95)
+texture_normal = ExtResource("2_oo0fn")
+shape = SubResource("RectangleShape2D_ahhtf")
+action = "w"
+
+[node name="TouchScreenButtonA" type="TouchScreenButton" parent="MoveButtons"]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(-95, 95)
+rotation = -1.5708
+texture_normal = ExtResource("2_oo0fn")
+shape = SubResource("RectangleShape2D_oo0fn")
+action = "a"
+
+[node name="TouchScreenButtonS" type="TouchScreenButton" parent="MoveButtons"]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(95, 190)
+rotation = 3.14159
+texture_normal = ExtResource("2_oo0fn")
+shape = SubResource("RectangleShape2D_5ysmq")
+action = "s"
+
+[node name="TouchScreenButtonD" type="TouchScreenButton" parent="MoveButtons"]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(190, 0)
+rotation = 1.5708
+texture_normal = ExtResource("2_oo0fn")
+shape = SubResource("RectangleShape2D_6fi6k")
+action = "d"
+
+[node name="UpDownButtons" type="Node2D" parent="."]
+position = Vector2(1004, 505)
+
+[node name="Control" type="Control" parent="UpDownButtons"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -95.0
+offset_right = 95.0
+offset_bottom = 95.0
+
+[node name="TouchScreenButtonW" type="TouchScreenButton" parent="UpDownButtons"]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(0, -95)
+texture_normal = ExtResource("2_oo0fn")
+shape = SubResource("RectangleShape2D_ahhtf")
+action = "up"
+
+[node name="TouchScreenButtonS" type="TouchScreenButton" parent="UpDownButtons"]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(95, 95)
+rotation = 3.14159
+texture_normal = ExtResource("2_oo0fn")
+shape = SubResource("RectangleShape2D_5ysmq")
+action = "down"
+
+[node name="SpeedBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 360.0
+offset_right = 176.0
+offset_bottom = 410.0
+grow_horizontal = 0
+rotation = -1.5708
+min_value = 1.0
+max_value = 50.0
+value = 10.0
+
+[node name="SpeedBarButton" type="TouchScreenButton" parent="SpeedBar"]
+unique_name_in_owner = true
+position = Vector2(150, 25)
+shape = SubResource("RectangleShape2D_uo2fv")
+
+[node name="MenuButton" type="Button" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -42.5
+offset_right = 42.5
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "Menu"
+
+[connection signal="pressed" from="SpeedBar/SpeedBarButton" to="." method="_on_touch_screen_button_pressed"]
+[connection signal="released" from="SpeedBar/SpeedBarButton" to="." method="_on_touch_screen_button_released"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
