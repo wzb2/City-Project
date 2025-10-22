@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b2wbc4d24vuf0"
-path="res://.godot/imported/simplified_and_split_game_map.glb-6ec9bb87b75c503156c01f0008cc8f93.scn"
+uid="uid://bxuyva1tb0bhh"
+path="res://.godot/imported/game_map_2.glb-52d5d66c5335d5d7b9afc2309fe6fe97.scn"
 
 [deps]
 
-source_file="res://scenes/simplified_and_split_game_map.glb"
-dest_files=["res://.godot/imported/simplified_and_split_game_map.glb-6ec9bb87b75c503156c01f0008cc8f93.scn"]
+source_file="res://game_map_2.glb"
+dest_files=["res://.godot/imported/game_map_2.glb-52d5d66c5335d5d7b9afc2309fe6fe97.scn"]
 
 [params]
 
@@ -22,8 +22,8 @@ nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
 meshes/create_shadow_meshes=true
-meshes/light_baking=2
-meshes/lightmap_texel_size=0.4
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true

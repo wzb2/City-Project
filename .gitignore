@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+# too big
+game_map_*.glb
+game_map_*.pck
+Web1.zip
+Exports/

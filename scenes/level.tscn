@@ -1,14 +1,16 @@
-[gd_scene load_steps=19 format=4 uid="uid://dcb6u1gk4fq5c"]
+[gd_scene load_steps=21 format=4 uid="uid://dcb6u1gk4fq5c"]
 
 [ext_resource type="Script" uid="uid://wa60kgw1nml0" path="res://scripts/player.gd" id="1_vonw3"]
-[ext_resource type="PackedScene" uid="uid://b2wbc4d24vuf0" path="res://scenes/simplified_and_split_game_map.glb" id="2_0b4ue"]
 [ext_resource type="Material" uid="uid://d33b7fqrpf467" path="res://materials/map_material.tres" id="3_f2txt"]
 [ext_resource type="Material" uid="uid://cob6ruk2qqtji" path="res://materials/cool_water.tres" id="3_oi3di"]
 [ext_resource type="PackedScene" uid="uid://c2dwtf6opygco" path="res://scenes/beacon.tscn" id="4_0b4ue"]
-[ext_resource type="LightmapGIData" uid="uid://ceer2dr6jemut" path="res://scenes/level.lmbake" id="6_1ainy"]
 [ext_resource type="PackedScene" uid="uid://18vmofyxynid" path="res://scenes/hud.tscn" id="7_klq6b"]
 [ext_resource type="PackedScene" uid="uid://lwkugtwudxvi" path="res://scenes/intro.tscn" id="8_b121j"]
 [ext_resource type="PackedScene" uid="uid://cervjeg3doak3" path="res://scenes/menu.tscn" id="9_8c41q"]
+[ext_resource type="PackedScene" uid="uid://cp2umjsslhl8q" path="res://game_map_1.glb" id="9_8iemx"]
+[ext_resource type="PackedScene" uid="uid://bxuyva1tb0bhh" path="res://game_map_2.glb" id="10_64w2a"]
+[ext_resource type="PackedScene" uid="uid://c5du54uvyn6kt" path="res://game_map_3.glb" id="11_fpun6"]
+[ext_resource type="PackedScene" uid="uid://bl8a1ty1ly8cx" path="res://game_map_4.glb" id="12_wc255"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -83,69 +85,22 @@ environment = SubResource("Environment_0b4ue")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.501, 17.5574, -124)
 script = ExtResource("1_vonw3")
 
-[node name="simplified_and_split_game_map" parent="." instance=ExtResource("2_0b4ue")]
-
-[node name="game_map_mesh_10" parent="simplified_and_split_game_map" index="0"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_6" parent="simplified_and_split_game_map" index="1"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_7" parent="simplified_and_split_game_map" index="2"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_11" parent="simplified_and_split_game_map" index="3"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_15" parent="simplified_and_split_game_map" index="4"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_14" parent="simplified_and_split_game_map" index="5"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_3" parent="simplified_and_split_game_map" index="6"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_2" parent="simplified_and_split_game_map" index="7"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_1" parent="simplified_and_split_game_map" index="8"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_9" parent="simplified_and_split_game_map" index="9"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_5" parent="simplified_and_split_game_map" index="10"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_13" parent="simplified_and_split_game_map" index="11"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_16" parent="simplified_and_split_game_map" index="12"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_8" parent="simplified_and_split_game_map" index="13"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_12" parent="simplified_and_split_game_map" index="14"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="game_map_mesh_4" parent="simplified_and_split_game_map" index="15"]
-surface_material_override/0 = ExtResource("3_f2txt")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="simplified_and_split_game_map"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.509041, 0, 0.860742, 0, 1, 0, -0.860742, 0, 0.509041, 133.305, 1.1, -152.807)
 mesh = SubResource("BoxMesh_0b4ue")
+skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_f2txt")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="simplified_and_split_game_map"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.509041, 0, 0.860742, 0, 1, 0, -0.860742, 0, 0.509041, 63.2416, 1.1, -183.327)
 mesh = SubResource("BoxMesh_f2txt")
+skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_f2txt")
 
-[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="simplified_and_split_game_map"]
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(-0.860742, 0, 0.509041, 0, 1, 0, -0.509041, 0, -0.860742, 23.409, 1.1, -196.878)
 mesh = SubResource("ArrayMesh_1ainy")
+skeleton = NodePath("")
 
 [node name="Water" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
@@ -278,13 +233,6 @@ title = "National Museum of Singapore"
 description = "The National Museum of Singapore is a museum with many exhibits. It showcases Singaporean arts and culture, and it provides insight into Sinagpore's 700 years of history. The building itself features classical and modern architecture. "
 main = false
 
-[node name="LightmapGI" type="LightmapGI" parent="."]
-quality = 0
-bounces = 0
-use_denoiser = false
-texel_scale = 0.5
-light_data = ExtResource("6_1ainy")
-
 [node name="HUD" parent="." node_paths=PackedStringArray("player", "menu") instance=ExtResource("7_klq6b")]
 player = NodePath("../Camera3D")
 menu = NodePath("../Menu")
@@ -294,4 +242,63 @@ menu = NodePath("../Menu")
 [node name="Menu" parent="." instance=ExtResource("9_8c41q")]
 visible = false
 
-[editable path="simplified_and_split_game_map"]
+[node name="game_map_1" parent="." instance=ExtResource("9_8iemx")]
+
+[node name="game_map_mesh_1" parent="game_map_1" index="0"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_9" parent="game_map_1" index="1"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_5" parent="game_map_1" index="2"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_13" parent="game_map_1" index="3"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_2" parent="." instance=ExtResource("10_64w2a")]
+
+[node name="game_map_mesh_10" parent="game_map_2" index="0"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_6" parent="game_map_2" index="1"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_14" parent="game_map_2" index="2"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_2" parent="game_map_2" index="3"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_3" parent="." instance=ExtResource("11_fpun6")]
+
+[node name="game_map_mesh_7" parent="game_map_3" index="0"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_11" parent="game_map_3" index="1"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_15" parent="game_map_3" index="2"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_3" parent="game_map_3" index="3"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_4" parent="." instance=ExtResource("12_wc255")]
+
+[node name="game_map_mesh_16" parent="game_map_4" index="0"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_8" parent="game_map_4" index="1"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_12" parent="game_map_4" index="2"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="game_map_mesh_4" parent="game_map_4" index="3"]
+surface_material_override/0 = ExtResource("3_f2txt")
+
+[editable path="game_map_1"]
+[editable path="game_map_2"]
+[editable path="game_map_3"]
+[editable path="game_map_4"]
