@@ -3,6 +3,7 @@
 /android/
 # too big
 game_map_*.glb
+game_map_*.glb.unwrap_cache
 game_map_*.pck
 Web1.zip
 Exports/

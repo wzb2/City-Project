@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://dcb6u1gk4fq5c"]
+[gd_scene load_steps=22 format=4 uid="uid://dcb6u1gk4fq5c"]
 
 [ext_resource type="Script" uid="uid://wa60kgw1nml0" path="res://scripts/player.gd" id="1_vonw3"]
 [ext_resource type="Material" uid="uid://d33b7fqrpf467" path="res://materials/map_material.tres" id="3_f2txt"]
@@ -6,10 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://c2dwtf6opygco" path="res://scenes/beacon.tscn" id="4_0b4ue"]
 [ext_resource type="PackedScene" uid="uid://18vmofyxynid" path="res://scenes/hud.tscn" id="7_klq6b"]
 [ext_resource type="PackedScene" uid="uid://lwkugtwudxvi" path="res://scenes/intro.tscn" id="8_b121j"]
-[ext_resource type="PackedScene" uid="uid://cervjeg3doak3" path="res://scenes/menu.tscn" id="9_8c41q"]
+[ext_resource type="PackedScene" uid="uid://cervjeg3doak3" path="res://scenes/game_menu.tscn" id="9_8c41q"]
 [ext_resource type="PackedScene" uid="uid://cp2umjsslhl8q" path="res://game_map_1.glb" id="9_8iemx"]
 [ext_resource type="PackedScene" uid="uid://bxuyva1tb0bhh" path="res://game_map_2.glb" id="10_64w2a"]
 [ext_resource type="PackedScene" uid="uid://c5du54uvyn6kt" path="res://game_map_3.glb" id="11_fpun6"]
+[ext_resource type="LightmapGIData" uid="uid://be0v3t3qrskxk" path="res://scenes/level.lmbake" id="12_8iemx"]
 [ext_resource type="PackedScene" uid="uid://bl8a1ty1ly8cx" path="res://game_map_4.glb" id="12_wc255"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
@@ -35,7 +36,7 @@ lightmap_size_hint = Vector2i(381, 283)
 add_uv2 = true
 size = Vector3(49.5, 3, 26)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_1ainy"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_t1rx8"]
 lightmap_size_hint = Vector2i(1402, 1350)
 _surfaces = [{
 "aabb": AABB(-30, -1.5, -16, 60, 3, 32),
@@ -81,9 +82,10 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_0b4ue")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("hud")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.501, 17.5574, -124)
 script = ExtResource("1_vonw3")
+hud = NodePath("../HUD")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.509041, 0, 0.860742, 0, 1, 0, -0.860742, 0, 0.509041, 133.305, 1.1, -152.807)
@@ -99,22 +101,25 @@ surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(-0.860742, 0, 0.509041, 0, 1, 0, -0.509041, 0, -0.860742, 23.409, 1.1, -196.878)
-mesh = SubResource("ArrayMesh_1ainy")
+mesh = SubResource("ArrayMesh_t1rx8")
 skeleton = NodePath("")
 
 [node name="Water" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 material_override = ExtResource("3_oi3di")
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_0b4ue")
 
 [node name="Water2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.807331, 0, -0.590099, 0, 1, 0, 0.590099, 0, 0.807331, 244.015, 3, -342.695)
 material_override = ExtResource("3_oi3di")
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_1ainy")
 
 [node name="Water3" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.731901, 0, 0.681411, 0, 1, 0, -0.681411, 0, 0.731901, 242.435, 3.7, -323.146)
 material_override = ExtResource("3_oi3di")
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_n6hdu")
 
 [node name="Beacons" type="Node3D" parent="."]
@@ -245,58 +250,81 @@ visible = false
 [node name="game_map_1" parent="." instance=ExtResource("9_8iemx")]
 
 [node name="game_map_mesh_1" parent="game_map_1" index="0"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_9" parent="game_map_1" index="1"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_5" parent="game_map_1" index="2"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_13" parent="game_map_1" index="3"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_2" parent="." instance=ExtResource("10_64w2a")]
 
 [node name="game_map_mesh_10" parent="game_map_2" index="0"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_6" parent="game_map_2" index="1"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_14" parent="game_map_2" index="2"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_2" parent="game_map_2" index="3"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_3" parent="." instance=ExtResource("11_fpun6")]
 
 [node name="game_map_mesh_7" parent="game_map_3" index="0"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_11" parent="game_map_3" index="1"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_15" parent="game_map_3" index="2"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_3" parent="game_map_3" index="3"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_4" parent="." instance=ExtResource("12_wc255")]
 
 [node name="game_map_mesh_16" parent="game_map_4" index="0"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_8" parent="game_map_4" index="1"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_12" parent="game_map_4" index="2"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_mesh_4" parent="game_map_4" index="3"]
+cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
+
+[node name="LightmapGI" type="LightmapGI" parent="."]
+quality = 0
+bounces = 1
+use_denoiser = false
+texel_scale = 0.25
+light_data = ExtResource("12_8iemx")
 
 [editable path="game_map_1"]
 [editable path="game_map_2"]

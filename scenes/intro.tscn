@@ -24,17 +24,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -528.5
-offset_top = -256.0
-offset_right = 528.5
-offset_bottom = 256.0
+offset_left = -546.0
+offset_top = -299.5
+offset_right = 546.0
+offset_bottom = 299.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer"]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 45
 text = "Welcome to our interactive walking map of the Central Region of Singapore!"
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -42,18 +42,18 @@ autowrap_mode = 3
 [node name="Label2" type="Label" parent="Panel/VBoxContainer"]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 25
 text = "Here's some information to get you started:"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/bold_italics_font_size = 22
-theme_override_font_sizes/italics_font_size = 22
-theme_override_font_sizes/mono_font_size = 22
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/bold_font_size = 22
+theme_override_font_sizes/bold_italics_font_size = 17
+theme_override_font_sizes/italics_font_size = 17
+theme_override_font_sizes/mono_font_size = 17
+theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/bold_font_size = 17
 bbcode_enabled = true
 text = "There are beacons throughout the map over our map locations. 
 
@@ -63,7 +63,10 @@ text = "There are beacons throughout the map over our map locations.
 
 Beacons have text boxes below them that contain information about the location. 
 
-To explore our map, use the arrow buttons in the bottom left to move around, tap and drag to look around, use the arrows in the bottom right to move up and down, tap and drag on the bar in the top right to change your speed, and use the menu button in the center top to change options like beacon visiblity. "
+To explore our map on a mobile device, tap the arrow buttons in the bottom left to move around, tap and drag on the screen to look around, use the arrows in the bottom right to move up and down, and tap and drag on the bar in the top right to change your speed. 
+On a computer, use W, A, S and D to move, use arrow keys to pan the camera, scroll to change speed, and press escape to show the mouse. 
+
+You can use the menu button in the center top to change options like beacon visiblity. "
 fit_content = true
 
 [node name="Button" type="Button" parent="Panel/VBoxContainer"]
