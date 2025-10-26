@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://cn5jftuswfd1h"]
+
+[ext_resource type="PackedScene" uid="uid://b0m4axnrlbsmw" path="res://scenes/plane.tscn" id="1_tc3vs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tc3vs"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_m6fy7"]
+sky_material = SubResource("ProceduralSkyMaterial_tc3vs")
+
+[sub_resource type="Environment" id="Environment_aefpx"]
+background_mode = 2
+sky = SubResource("Sky_m6fy7")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tc3vs"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m6fy7"]
+width = 2000
+height = 2000
+noise = SubResource("FastNoiseLite_tc3vs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aefpx"]
+albedo_color = Color(0.427493, 0.427493, 0.427493, 1)
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_m6fy7")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_aefpx")
+
+[node name="Plane" parent="." instance=ExtResource("1_tc3vs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2963, 166.707)
+
+[node name="Camera3D" type="Camera3D" parent="Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.782654, -0.517517)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.60673, -474.493)
+use_collision = true
+size = Vector3(100, 1, 1448.99)
+material = SubResource("StandardMaterial3D_aefpx")

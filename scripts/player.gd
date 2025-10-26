@@ -8,7 +8,11 @@ const MAX_MOVE_SPEED: float = 50
 const MIN_MOVE_SPEED: float = 1
 const MOVE_SPEED_INCREMENT: float = 0.5
 
+const X_Z_BOUNDS_MARGIN: float = 20
+
 @export var hud: Hud
+
+@onready var water_mesh: PlaneMesh = %Water.mesh
 
 var move_speed: float = 10:
 	set(value):
@@ -16,12 +20,19 @@ var move_speed: float = 10:
 
 func _physics_process(delta: float) -> void:
 	var movement: Vector3 = Vector3(Input.get_axis("a", "d"), Input.get_axis("down", "up"), Input.get_axis("w", "s")).normalized()
-	position += movement.rotated(Vector3.UP, rotation.y) * delta * move_speed
+	position += movement.rotated(Vector3.RIGHT, rotation.x).rotated(Vector3.UP, rotation.y) * delta * move_speed
 	
 	rotation.y += -Input.get_axis("pan_left", "pan_right") * KEYBOARD_PAN_SENSITIVITY
 	rotation.x += -Input.get_axis("pan_up", "pan_down") * KEYBOARD_PAN_SENSITIVITY
 	
 	rotation.x = clamp(rotation.x, -PI*0.5, PI*0.5)
+	
+	position.y = max(position.y, %Water.position.y + 0.1)
+	
+	position.x = clamp(position.x, -water_mesh.size.x * 0.5 + water_mesh.center_offset.x - X_Z_BOUNDS_MARGIN, water_mesh.size.x * 0.5 + water_mesh.center_offset.x + X_Z_BOUNDS_MARGIN)
+	position.z = clamp(position.z, -water_mesh.size.y * 0.5 + water_mesh.center_offset.z - X_Z_BOUNDS_MARGIN, water_mesh.size.y * 0.5 + water_mesh.center_offset.z + X_Z_BOUNDS_MARGIN)
+	
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
