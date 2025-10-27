@@ -103,4 +103,4 @@ pan_right={
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
-mesh_lod/lod_change/threshold_pixels=70.0
+mesh_lod/lod_change/threshold_pixels=80.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://dcb6u1gk4fq5c"]
+[gd_scene load_steps=25 format=4 uid="uid://dcb6u1gk4fq5c"]
 
 [ext_resource type="Script" uid="uid://wa60kgw1nml0" path="res://scripts/player.gd" id="1_vonw3"]
 [ext_resource type="Material" uid="uid://d33b7fqrpf467" path="res://materials/map_material.tres" id="3_f2txt"]
@@ -15,7 +15,7 @@
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
-ground_bottom_color = Color(0.1809, 0.23733, 0.27, 1)
+ground_bottom_color = Color(0.229202, 0.296083, 0.33483, 1)
 ground_horizon_color = Color(0.552, 0.6049, 0.69, 1)
 ground_curve = 0.0151571
 
@@ -33,10 +33,16 @@ lightmap_size_hint = Vector2i(674, 536)
 add_uv2 = true
 size = Vector3(100, 3, 34)
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8iemx"]
+data = PackedVector3Array(-50, 1.5, 17, 50, 1.5, 17, -50, -1.5, 17, 50, 1.5, 17, 50, -1.5, 17, -50, -1.5, 17, 50, 1.5, -17, -50, 1.5, -17, 50, -1.5, -17, -50, 1.5, -17, -50, -1.5, -17, 50, -1.5, -17, 50, 1.5, 17, 50, 1.5, -17, 50, -1.5, 17, 50, 1.5, -17, 50, -1.5, -17, 50, -1.5, 17, -50, 1.5, -17, -50, 1.5, 17, -50, -1.5, -17, -50, 1.5, 17, -50, -1.5, 17, -50, -1.5, -17, 50, 1.5, 17, -50, 1.5, 17, 50, 1.5, -17, -50, 1.5, 17, -50, 1.5, -17, 50, 1.5, -17, -50, -1.5, 17, 50, -1.5, 17, -50, -1.5, -17, 50, -1.5, 17, 50, -1.5, -17, -50, -1.5, -17)
+
 [sub_resource type="BoxMesh" id="BoxMesh_f2txt"]
 lightmap_size_hint = Vector2i(381, 283)
 add_uv2 = true
 size = Vector3(49.5, 3, 26)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_64w2a"]
+data = PackedVector3Array(-24.75, 1.5, 13, 24.75, 1.5, 13, -24.75, -1.5, 13, 24.75, 1.5, 13, 24.75, -1.5, 13, -24.75, -1.5, 13, 24.75, 1.5, -13, -24.75, 1.5, -13, 24.75, -1.5, -13, -24.75, 1.5, -13, -24.75, -1.5, -13, 24.75, -1.5, -13, 24.75, 1.5, 13, 24.75, 1.5, -13, 24.75, -1.5, 13, 24.75, 1.5, -13, 24.75, -1.5, -13, 24.75, -1.5, 13, -24.75, 1.5, -13, -24.75, 1.5, 13, -24.75, -1.5, -13, -24.75, 1.5, 13, -24.75, -1.5, 13, -24.75, -1.5, -13, 24.75, 1.5, 13, -24.75, 1.5, 13, 24.75, 1.5, -13, -24.75, 1.5, 13, -24.75, 1.5, -13, 24.75, 1.5, -13, -24.75, -1.5, 13, 24.75, -1.5, 13, -24.75, -1.5, -13, 24.75, -1.5, 13, 24.75, -1.5, -13, -24.75, -1.5, -13)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_t1rx8"]
 lightmap_size_hint = Vector2i(1402, 1350)
@@ -63,6 +69,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("q/JjQQAAwD8AAIDBq/JjQQAAwL8AAIDBAADwQQAAwL9yMipBAADwQQAAwD9yMipB//+Qr/9/AID//5Cv/38AgP//kK//fwCA//+Qr/9/AIA=")
 }]
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fpun6"]
+data = PackedVector3Array(-30, 1.5, -16, -30, -1.5, -16, 14.2467, -1.5, -16, -30, -1.5, 16, -30, -1.5, -16, -30, 1.5, -16, 30, -1.5, 10.6373, -30, -1.5, -16, -30, -1.5, 16, 14.2467, -1.5, -16, 14.2467, 1.5, -16, -30, 1.5, -16, -30, 1.5, -16, -30, 1.5, 16, -30, -1.5, 16, -30, 1.5, 16, 30, 1.5, 16, -30, -1.5, 16, -30, 1.5, -16, 30, 1.5, 16, -30, 1.5, 16, -30, -1.5, -16, 30, -1.5, 10.6373, 14.2467, -1.5, -16, -30, -1.5, 16, 30, -1.5, 16, 30, -1.5, 10.6373, 30, 1.5, 16, 30, -1.5, 16, -30, -1.5, 16, 30, -1.5, 16, 30, 1.5, 10.6373, 30, -1.5, 10.6373, 14.2467, 1.5, -16, 30, 1.5, 16, -30, 1.5, -16, 30, -1.5, 16, 30, 1.5, 16, 30, 1.5, 10.6373, 30, 1.5, 10.6373, 30, 1.5, 16, 14.2467, 1.5, -16, 14.2467, 1.5, -16, 14.2467, -1.5, -16, 30, -1.5, 10.6373, 14.2467, 1.5, -16, 30, -1.5, 10.6373, 30, 1.5, 10.6373)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_0b4ue"]
 size = Vector2(500, 426.5)
 center_offset = Vector3(253, 0, -216.25)
@@ -75,14 +84,56 @@ size = Vector2(5, 22)
 
 [node name="Level" type="Node3D"]
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("hud")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.501, 17.5574, -124)
+[node name="SubViewportContainerFar" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainerFar"]
+handle_input_locally = false
+mesh_lod_threshold = 80.0
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3DFar" type="Camera3D" parent="SubViewportContainerFar/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12632.5, 1068.33, -2721.28)
+current = true
+near = 5.0
 far = 18000.0
+
+[node name="SubViewportContainerNear" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainerNear"]
+transparent_bg = true
+handle_input_locally = false
+mesh_lod_threshold = 80.0
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3DNear" type="Camera3D" parent="SubViewportContainerNear/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12632.5, 1068.33, -2721.28)
+current = true
+far = 10.0
+
+[node name="Player" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12632.5, 1068.33, -2721.28)
 script = ExtResource("1_vonw3")
-hud = NodePath("../HUD")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Player"]
+remote_path = NodePath("../../SubViewportContainerFar/SubViewport/Camera3DFar")
+
+[node name="RemoteTransform3D2" type="RemoteTransform3D" parent="Player"]
+remote_path = NodePath("../../SubViewportContainerNear/SubViewport/Camera3DNear")
 
 [node name="HUD" parent="." node_paths=PackedStringArray("player", "menu") instance=ExtResource("7_klq6b")]
-player = NodePath("../Camera3D")
+player = NodePath("../Player")
 menu = NodePath("../Menu")
 
 [node name="Intro" parent="." instance=ExtResource("8_b121j")]
@@ -100,47 +151,48 @@ shadow_enabled = true
 environment = SubResource("Environment_0b4ue")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.509041, 0, 0.860742, 0, 1, 0, -0.860742, 0, 0.509041, 133.305, 1.1, -152.807)
+transform = Transform3D(18.3255, 0, 30.9867, 0, 36, 0, -30.9867, 0, 18.3255, 4798.98, 39.6, -5501.05)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_0b4ue")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_f2txt")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_8iemx")
+
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.509041, 0, 0.860742, 0, 1, 0, -0.860742, 0, 0.509041, 63.2416, 1.1, -183.327)
+transform = Transform3D(18.3255, 0, 30.9867, 0, 36, 0, -30.9867, 0, 18.3255, 2276.7, 39.6, -6599.77)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_f2txt")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_f2txt")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_64w2a")
+
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.860742, 0, 0.509041, 0, 1, 0, -0.509041, 0, -0.860742, 23.409, 1.1, -196.878)
+transform = Transform3D(-30.9867, 0, 18.3255, 0, 36, 0, -18.3255, 0, -30.9867, 842.724, 39.6, -7087.61)
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_t1rx8")
 skeleton = NodePath("")
 
-[node name="Water" type="MeshInstance3D" parent="."]
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_fpun6")
+
+[node name="MapStuff" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
-material_override = ExtResource("3_oi3di")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_0b4ue")
+transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
 
-[node name="Water2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.807331, 0, -0.590099, 0, 1, 0, 0.590099, 0, 0.807331, 244.015, 3, -342.695)
-material_override = ExtResource("3_oi3di")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_1ainy")
-
-[node name="Water3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.731901, 0, 0.681411, 0, 1, 0, -0.681411, 0, 0.731901, 242.435, 3.7, -323.146)
-material_override = ExtResource("3_oi3di")
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_n6hdu")
-
-[node name="Beacons" type="Node3D" parent="."]
+[node name="MainBeacons" type="Node3D" parent="MapStuff"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.307, 0, -144.854)
 
-[node name="Main" type="Node3D" parent="Beacons"]
-
-[node name="Beacon1" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+[node name="Beacon1" parent="MapStuff/MainBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 259.338, 0, -66.54)
 title = "Gardens by the Bay"
 description = "Gardens by the Bay is a stunning, popular garden with massive tree-like structures located on the Singapore Marina, where nature combines with some of the world's most impressive architecture. The design was inspired by an orchid, specifically Singapore's national flower, the Vanda 'Miss Joaquim', and also draws inspiration from the massive Karri trees of Australia. The park is also equipped with advanced infrastructure for managing energy, water, and waste, highlighting sustainability. This stunning combination of nature and architecture makes it a popular tourist attraction, bringing in 14 million visitors annually. The night makes this environment even better when the whole thing lights up, making it a spectacle you just have to see. "
@@ -148,7 +200,7 @@ math = "To end location: 7.264 km, -104.061° bearing
 To next location: 0.702 km, -90.362° bearing"
 color = Color(1, 0, 0, 0.392157)
 
-[node name="Label3D" type="Label3D" parent="Beacons/Main/Beacon1"]
+[node name="Label3D" type="Label3D" parent="MapStuff/MainBeacons/Beacon1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5184, 0)
 billboard = 2
 render_priority = 1
@@ -157,7 +209,7 @@ text = "Start of Main Walking Tour"
 font_size = 400
 outline_size = 120
 
-[node name="Beacon2" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+[node name="Beacon2" parent="MapStuff/MainBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 234.351, 0, -63.01)
 title = "Marina Bay Waterfront Promenade"
 description = "The Central region of Singapore is home to the main port of Singapore, making it a hub for business. Additionally, its position by the ocean makes it a great place for its numerous parks and walking paths. One of these paths is the Marina Bay Waterfront Promenade, which has gorgeous views of the city skyline. From this path, you can also see the city's famous Merlion Park. The region is also home to several interesting architectural pieces, including the Marina Bay Hotel and the art and science museum, both of which boldly differentiate themselves from surrounding buildings with their distinctive shapes and nighttime lighting. These sights can be seen from many paths around the region, but the best spot is reportedly the waterfront promenade. "
@@ -165,7 +217,7 @@ math = "To previous location: 0.702 km, 89.638° bearing
 To next location: 0.499 km, -125.322° bearing"
 color = Color(1, 0, 0, 0.392157)
 
-[node name="Beacon3" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+[node name="Beacon3" parent="MapStuff/MainBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 218.802, 0, -54.4861)
 title = "Central Area"
 description = "This map is of the central region of Singapore. The absolute location is 1.27892°N latitude, 103.85361°E longitude. Singapore is an island city-state off the southern coast of Malaysia. The central region of Singapore is on the south side of the island. 
@@ -174,7 +226,7 @@ math = "To previous location: 0.499 km, 54.678° bearing
 To next location: 1.08 km, -74.56° bearing"
 color = Color(1, 0, 0, 0.392157)
 
-[node name="Beacon4" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+[node name="Beacon4" parent="MapStuff/MainBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.655, 0, -64.3753)
 title = "Buddah Tooth Relic Temple"
 description = "The Buddha Tooth Relic Temple is an amazing place to visit. It is the home of two museums filled with stories about people and traditions. It is also home to a sacred relic that was removed from the Buddha's funeral tomb, and according to the legends, holds blessings and power. There are about 3.6 million annual visitors as well. This is a great place to learn about Buddhist culture and see the artifacts that surround it. "
@@ -182,7 +234,7 @@ math = "To previous location: 1.08 km, 105.44° bearing
 To next location: 3.865 km, -94.117° bearing"
 color = Color(1, 0, 0, 0.392157)
 
-[node name="Beacon5" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+[node name="Beacon5" parent="MapStuff/MainBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5237, 0, -54.4135)
 title = "Southern Ridges"
 description = "Southern Ridges is a 10 km area filled with parks and trails with amazing views. It is known for the Henderson Waves, the highest pedestrian bridge in Singapore. There are very innovative designs of bridges that do a good job of bringing high-quality architecture and combining it with nature. The wildlife is very diverse here as well. Squirrels, sunbirds, doves, lizards, and a lot of other species live in the Southern Ridges. In total, it is 3 parks all connected, which are Mount Faber, Telok Blangah Hill Park, and Kent Ridge Park. "
@@ -190,7 +242,7 @@ math = "To previous location: 3.865 km, 85.883° bearing
 To next location: 1.811 km, -144.914° bearing"
 color = Color(1, 0, 0, 0.392157)
 
-[node name="Beacon6" parent="Beacons/Main" instance=ExtResource("4_0b4ue")]
+[node name="Beacon6" parent="MapStuff/MainBeacons" instance=ExtResource("4_0b4ue")]
 title = "Labrador Jetty (View of Port Singapore)"
 description = "Labrador Jetty is a fishing pier in the Labrador Nature reserve, off the southern coast of Singapore. It provides a good view of the ocean and the Port of Singapore. 
 The Port of Singapore is ranked as the top maritime capital in the world and is an economic driver for the nation. Movement involves the travel of people, goods, and ideas. The Port of Singapore has facilitated the movement of people and goods for over 700 years, and now transships a fifth of the world’s shipping containers. With Singapore having few natural resources, the economy is based on trade, and the port and movement of goods that it facilitates are critical to the nation’s economy. "
@@ -198,7 +250,7 @@ math = "To previous location: 1.811 km, 35.086° bearing
 To start location: 7.264 km, 75.939° bearing"
 color = Color(1, 0, 0, 0.392157)
 
-[node name="Label3D" type="Label3D" parent="Beacons/Main/Beacon6"]
+[node name="Label3D" type="Label3D" parent="MapStuff/MainBeacons/Beacon6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5184, 0)
 billboard = 2
 render_priority = 1
@@ -207,51 +259,75 @@ text = "End of Main Walking Tour"
 font_size = 400
 outline_size = 120
 
-[node name="Extra" type="Node3D" parent="Beacons"]
+[node name="ExtraBeacons" type="Node3D" parent="MapStuff"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.307, 0, -144.854)
 
-[node name="Beacon1" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+[node name="Beacon1" parent="MapStuff/ExtraBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.941, 0, -59.7478)
 title = "Maxwell Food Centre"
 description = "The Maxwell Food Centre offers an authentic chinatown dining experience, with hawker stands featuring food such as dim sum, congee, fish, Hainan chicken rice, and more. It is also near several tourist attractions including the Buddah Tooth Relic Temple and the Chinatown Street Market. "
 main = false
 
-[node name="Beacon2" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+[node name="Beacon2" parent="MapStuff/ExtraBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.1001, 0, -22.4997)
 title = "Singapore Cable Car (Mount Faber Station)"
 description = "The Singapore cable car offers very good views of the city and harbour, and goes to and from Mount Faber and Sentosa Island. The Mount Faber line features chrome-finished cabins with glass floors designed specifically for Singapore Cable Car. There are also several dining options near the stops. "
 main = false
 
-[node name="Beacon3" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+[node name="Beacon3" parent="MapStuff/ExtraBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.99992, 0, -3.39105)
 title = "Labrador Nature Reserve"
 description = "Labrador Nature Reserve is a calm and relaxing place that offers both nature and historical sites to explore. More than 70 kinds of birds have been recorded here, and over 11 species of butterflies have been seen. The shore is also home to different kinds of coral and crabs. One historical site in the nature reserve is a British fort that was first constructed in the 1890s. It was used during World War 2 to defend the coast and provide shelter for soldiers fighting against the Japanese invasion. "
 main = false
 
-[node name="Beacon4" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+[node name="Beacon4" parent="MapStuff/ExtraBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.4838, 0, -151.007)
 title = "Museum of Ice Cream"
 description = "The Singapore Museum of Ice Cream is an almost entirely pink building containing lots of ice cream and facts about ice cream. Inside, you can eat unlimited ice cream of a variety of interesting flavors. "
 main = false
 
-[node name="Beacon5" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+[node name="Beacon5" parent="MapStuff/ExtraBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.8222, 0, -196.883)
 title = "Singapore Botanic Gardens"
 description = "Singapore Botanic Gardens is an 82-hectare botanical garden with sculptures, lakes, and a variety of tropical trees. The garden is 166 years old and is the only botanical garden on the UNESCO World Heritage List. The garden contanins over 10,000 species of plants. It also contains the National Orchid Garden, with a collection of 1,200 orchid species and 2,000 hybrids. "
 main = false
 
-[node name="Beacon6" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+[node name="Beacon6" parent="MapStuff/ExtraBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.027, 0, 63.6291)
 title = "Serapong Golf Course"
 description = "Serapong Golf Course is a golf course on Sentosa Island. It was voted as the world’s best golf course in 2023, and asia’s Best golf course in 2024. There are several nearby things to see on the island, including Fort Serapong, an abandoned fort. There are also a couple of nearby beaches and resteraunts. "
 main = false
 
-[node name="Beacon7" parent="Beacons/Extra" instance=ExtResource("4_0b4ue")]
+[node name="Beacon7" parent="MapStuff/ExtraBeacons" instance=ExtResource("4_0b4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.879, 0, -126.978)
 title = "National Museum of Singapore"
 description = "The National Museum of Singapore is a museum with many exhibits. It showcases Singaporean arts and culture, and it provides insight into Sinagpore's 700 years of history. The building itself features classical and modern architecture. "
 main = false
 
+[node name="Water" type="MeshInstance3D" parent="MapStuff"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+material_override = ExtResource("3_oi3di")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_0b4ue")
+skeleton = NodePath("../..")
+
+[node name="Water2" type="MeshInstance3D" parent="MapStuff"]
+transform = Transform3D(0.807331, 0, -0.590099, 0, 1, 0, 0.590099, 0, 0.807331, 244.015, 3, -342.695)
+material_override = ExtResource("3_oi3di")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_1ainy")
+skeleton = NodePath("../..")
+
+[node name="Water3" type="MeshInstance3D" parent="MapStuff"]
+transform = Transform3D(0.731901, 0, 0.681411, 0, 1, 0, -0.681411, 0, 0.731901, 242.435, 3.7, -323.146)
+material_override = ExtResource("3_oi3di")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_n6hdu")
+skeleton = NodePath("../..")
+
 [node name="game_map_1" parent="." instance=ExtResource("9_8iemx")]
+transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
 
 [node name="game_map_mesh_1" parent="game_map_1" index="0"]
 cast_shadow = 0
@@ -270,6 +346,7 @@ cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_2" parent="." instance=ExtResource("10_64w2a")]
+transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
 
 [node name="game_map_mesh_10" parent="game_map_2" index="0"]
 cast_shadow = 0
@@ -288,6 +365,7 @@ cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_3" parent="." instance=ExtResource("11_fpun6")]
+transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
 
 [node name="game_map_mesh_7" parent="game_map_3" index="0"]
 cast_shadow = 0
@@ -306,6 +384,7 @@ cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_4" parent="." instance=ExtResource("12_wc255")]
+transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
 
 [node name="game_map_mesh_16" parent="game_map_4" index="0"]
 cast_shadow = 0
