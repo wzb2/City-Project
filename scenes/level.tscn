@@ -15,7 +15,9 @@
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
-ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_bottom_color = Color(0.1809, 0.23733, 0.27, 1)
+ground_horizon_color = Color(0.552, 0.6049, 0.69, 1)
+ground_curve = 0.0151571
 
 [sub_resource type="Sky" id="Sky_oi3di"]
 sky_material = SubResource("ProceduralSkyMaterial_vonw3")
