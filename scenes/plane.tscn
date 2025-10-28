@@ -924,7 +924,7 @@ mass = 1175.0
 center_of_mass_mode = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
-brake = 25.0
+brake = 15.0
 script = ExtResource("1_hr8db")
 metadata/_custom_type_script = "uid://3iji867c81k5"
 
@@ -988,7 +988,7 @@ shape = SubResource("BoxShape3D_nqcjx")
 
 [node name="FrontLandingGear" type="VehicleWheel3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.806902, -0.864054)
-brake = 25.0
+brake = 15.0
 use_as_steering = true
 wheel_roll_influence = 1.0
 wheel_radius = 0.2
@@ -1008,7 +1008,7 @@ surface_material_override/0 = ExtResource("7_lf188")
 
 [node name="RightLandingGear" type="VehicleWheel3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.588175, -0.806902, 0.908583)
-brake = 25.0
+brake = 15.0
 wheel_roll_influence = 1.0
 wheel_radius = 0.2
 wheel_rest_length = 0.1
@@ -1027,7 +1027,7 @@ surface_material_override/0 = ExtResource("7_lf188")
 
 [node name="LeftLandingGear" type="VehicleWheel3D" parent="."]
 transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, -0.588, -0.807252, 0.909)
-brake = 25.0
+brake = 15.0
 wheel_roll_influence = 1.0
 wheel_radius = 0.2
 wheel_rest_length = 0.1

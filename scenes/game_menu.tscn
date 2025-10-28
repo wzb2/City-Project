@@ -30,6 +30,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdaa4"]
+content_margin_left = 10.0
 bg_color = Color(0.190762, 0.190762, 0.190762, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
@@ -37,6 +38,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrsc2"]
+content_margin_left = 10.0
 bg_color = Color(0.190762, 0.190762, 0.190762, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
@@ -44,7 +46,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ysvk1"]
-content_margin_left = 30.0
+content_margin_left = 10.0
 bg_color = Color(0.117647, 0.117647, 0.117647, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
@@ -52,6 +54,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mw6r2"]
+content_margin_left = 10.0
 bg_color = Color(0.117647, 0.117647, 0.117647, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
@@ -169,6 +172,7 @@ fit_content = true
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxFlat_qdaa4")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qdaa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ysvk1")
@@ -179,6 +183,7 @@ text = "Enable Flightsim"
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxFlat_qdaa4")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qdaa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vrsc2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ysvk1")
