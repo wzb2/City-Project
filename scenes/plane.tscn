@@ -1,4 +1,4 @@
-[gd_scene load_steps=107 format=4 uid="uid://b0m4axnrlbsmw"]
+[gd_scene load_steps=108 format=4 uid="uid://b0m4axnrlbsmw"]
 
 [ext_resource type="Script" uid="uid://bhhge6jeg8x3h" path="res://scripts/plane.gd" id="1_hr8db"]
 [ext_resource type="Script" uid="uid://cc5dwx5pqkaur" path="res://addons/godot_aerodynamic_physics/components/AeroControlComponent.gd" id="2_axmx6"]
@@ -214,8 +214,8 @@ positive_event = &""
 negative_event = &""
 enable_smoothing = true
 smoothing_rate = 1.0
-cumulative_positive_event = &"ui_page_up"
-cumulative_negative_event = &"ui_page_down"
+cumulative_positive_event = &""
+cumulative_negative_event = &""
 cumulative_rate = 0.5
 easing = 1.0
 metadata/_custom_type_script = "uid://cbgqb7g7mmwtu"
@@ -907,6 +907,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_bain5")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sufj2"]
+transparency = 1
+albedo_color = Color(0.140447, 0.140447, 0.140447, 1)
+metallic = 0.4
+metallic_specular = 0.6
+roughness = 0.2
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_hr8db"]
 top_radius = 0.95
 bottom_radius = 0.95
@@ -1109,7 +1116,7 @@ skeleton = NodePath("")
 surface_material_override/0 = ExtResource("6_31wwe")
 
 [node name="Circle" type="MeshInstance3D" parent="Propeller"]
-material_override = ExtResource("6_31wwe")
+material_override = SubResource("StandardMaterial3D_sufj2")
 mesh = SubResource("CylinderMesh_hr8db")
 
 [node name="AeroJetThrusterComponent" type="Marker3D" parent="."]
@@ -1119,4 +1126,6 @@ intake_area = 1.9
 intake_fan_max_velocity = 400.0
 exhaust_velocity = 400.0
 max_fuel_flow = 0.0
+get_throttle_from_aero_body = false
+throttle = 0.0
 metadata/_custom_type_script = "uid://bjesvxrrkoocs"

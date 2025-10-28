@@ -3,3 +3,5 @@ Feedback:
 	add barriers
 	move in dirction of camera rotation including x axis
 	fix baked lighting so it isnt too shiny
+	
+	Only suggestion I could have at present would be mouselook - arrow keys work, but they're not as intuitive 

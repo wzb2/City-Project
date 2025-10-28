@@ -66,7 +66,7 @@ Beacons have text boxes below them that contain information about the location.
 To explore our map on a mobile device, tap the arrow buttons in the bottom left to move around, tap and drag on the screen to look around, use the arrows in the bottom right to move up and down, and tap and drag on the bar in the top right to change your speed. 
 On a computer, use W, A, S and D to move, use arrow keys to pan the camera, scroll to change speed, and press escape to show the mouse. 
 
-You can use the menu button in the center top to change options like beacon visiblity. "
+You can use the menu button in the center top to enable the flight sim and change options like beacon visiblity. "
 fit_content = true
 
 [node name="Button" type="Button" parent="Panel/VBoxContainer"]

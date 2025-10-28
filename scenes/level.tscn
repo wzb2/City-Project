@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://dcb6u1gk4fq5c"]
+[gd_scene load_steps=26 format=4 uid="uid://dcb6u1gk4fq5c"]
 
 [ext_resource type="Script" uid="uid://wa60kgw1nml0" path="res://scripts/player.gd" id="1_vonw3"]
 [ext_resource type="Material" uid="uid://d33b7fqrpf467" path="res://materials/map_material.tres" id="3_f2txt"]
@@ -82,6 +82,9 @@ size = Vector2(10, 10)
 [sub_resource type="PlaneMesh" id="PlaneMesh_n6hdu"]
 size = Vector2(5, 22)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_8iemx"]
+size = Vector3(13500, 25, 6805.79)
+
 [node name="Level" type="Node3D"]
 
 [node name="SubViewportContainerFar" type="SubViewportContainer" parent="."]
@@ -90,6 +93,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainerFar"]
 handle_input_locally = false
@@ -98,7 +102,7 @@ size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="Camera3DFar" type="Camera3D" parent="SubViewportContainerFar/SubViewport"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12632.5, 1068.33, -2721.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9474.38, 801.248, -2040.96)
 current = true
 near = 5.0
 far = 18000.0
@@ -109,6 +113,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainerNear"]
 transparent_bg = true
@@ -118,19 +123,22 @@ size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="Camera3DNear" type="Camera3D" parent="SubViewportContainerNear/SubViewport"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12632.5, 1068.33, -2721.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9474.38, 801.248, -2040.96)
 current = true
 far = 10.0
 
 [node name="Player" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12632.5, 1068.33, -2721.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9474.38, 801.248, -2040.96)
 script = ExtResource("1_vonw3")
 
-[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Player"]
-remote_path = NodePath("../../SubViewportContainerFar/SubViewport/Camera3DFar")
+[node name="CameraTransform" type="Node3D" parent="Player"]
+unique_name_in_owner = true
 
-[node name="RemoteTransform3D2" type="RemoteTransform3D" parent="Player"]
-remote_path = NodePath("../../SubViewportContainerNear/SubViewport/Camera3DNear")
+[node name="RemoteTransformFar" type="RemoteTransform3D" parent="Player/CameraTransform"]
+remote_path = NodePath("../../../SubViewportContainerFar/SubViewport/Camera3DFar")
+
+[node name="RemoteTransformNear" type="RemoteTransform3D" parent="Player/CameraTransform"]
+remote_path = NodePath("../../../SubViewportContainerNear/SubViewport/Camera3DNear")
 
 [node name="HUD" parent="." node_paths=PackedStringArray("player", "menu") instance=ExtResource("7_klq6b")]
 player = NodePath("../Player")
@@ -138,8 +146,9 @@ menu = NodePath("../Menu")
 
 [node name="Intro" parent="." instance=ExtResource("8_b121j")]
 
-[node name="Menu" parent="." instance=ExtResource("9_8c41q")]
+[node name="Menu" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_8c41q")]
 visible = false
+player = NodePath("../Player")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
@@ -151,7 +160,7 @@ shadow_enabled = true
 environment = SubResource("Environment_0b4ue")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(18.3255, 0, 30.9867, 0, 36, 0, -30.9867, 0, 18.3255, 4798.98, 39.6, -5501.05)
+transform = Transform3D(13.9986, 0, 23.6704, 0, 27.5, 0, -23.6704, 0, 13.9986, 3665.89, 30.25, -4202.19)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_0b4ue")
 skeleton = NodePath("")
@@ -163,7 +172,7 @@ surface_material_override/0 = ExtResource("3_f2txt")
 shape = SubResource("ConcavePolygonShape3D_8iemx")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
-transform = Transform3D(18.3255, 0, 30.9867, 0, 36, 0, -30.9867, 0, 18.3255, 2276.7, 39.6, -6599.77)
+transform = Transform3D(13.9986, 0, 23.6704, 0, 27.5, 0, -23.6704, 0, 13.9986, 1739.15, 30.25, -5041.49)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_f2txt")
 skeleton = NodePath("")
@@ -175,7 +184,7 @@ surface_material_override/0 = ExtResource("3_f2txt")
 shape = SubResource("ConcavePolygonShape3D_64w2a")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(-30.9867, 0, 18.3255, 0, 36, 0, -18.3255, 0, -30.9867, 842.724, 39.6, -7087.61)
+transform = Transform3D(-23.6704, 0, 13.9986, 0, 27.5, 0, -13.9986, 0, -23.6704, 643.747, 30.25, -5414.15)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_t1rx8")
 skeleton = NodePath("")
@@ -187,7 +196,7 @@ shape = SubResource("ConcavePolygonShape3D_fpun6")
 
 [node name="MapStuff" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
+transform = Transform3D(27.5, 0, 0, 0, 27.5, 0, 0, 0, 27.5, 0, 0, 0)
 
 [node name="MainBeacons" type="Node3D" parent="MapStuff"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182.307, 0, -144.854)
@@ -327,7 +336,7 @@ mesh = SubResource("PlaneMesh_n6hdu")
 skeleton = NodePath("../..")
 
 [node name="game_map_1" parent="." instance=ExtResource("9_8iemx")]
-transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
+transform = Transform3D(27.5, 0, 0, 0, 27.5, 0, 0, 0, 27.5, 0, 0, 0)
 
 [node name="game_map_mesh_1" parent="game_map_1" index="0"]
 cast_shadow = 0
@@ -346,7 +355,7 @@ cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_2" parent="." instance=ExtResource("10_64w2a")]
-transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
+transform = Transform3D(27.5, 0, 0, 0, 27.5, 0, 0, 0, 27.5, 0, 0, 0)
 
 [node name="game_map_mesh_10" parent="game_map_2" index="0"]
 cast_shadow = 0
@@ -365,7 +374,7 @@ cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_3" parent="." instance=ExtResource("11_fpun6")]
-transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
+transform = Transform3D(27.5, 0, 0, 0, 27.5, 0, 0, 0, 27.5, 0, 0, 0)
 
 [node name="game_map_mesh_7" parent="game_map_3" index="0"]
 cast_shadow = 0
@@ -384,7 +393,7 @@ cast_shadow = 0
 surface_material_override/0 = ExtResource("3_f2txt")
 
 [node name="game_map_4" parent="." instance=ExtResource("12_wc255")]
-transform = Transform3D(36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0)
+transform = Transform3D(27.5, 0, 0, 0, 27.5, 0, 0, 0, 27.5, 0, 0, 0)
 
 [node name="game_map_mesh_16" parent="game_map_4" index="0"]
 cast_shadow = 0
@@ -408,6 +417,20 @@ bounces = 1
 use_denoiser = false
 texel_scale = 0.25
 light_data = ExtResource("12_8iemx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6831, 50.0298, -5838.75)
+shape = SubResource("BoxShape3D_8iemx")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6831, 58, -8193.61)
+shape = SubResource("BoxShape3D_8iemx")
+
+[node name="PlaneStartingPos" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.930302, 0, -0.366794, 0, 1, 0, 0.366794, 0, 0.930302, 3059.66, 73.7245, -3234.49)
 
 [editable path="game_map_1"]
 [editable path="game_map_2"]
