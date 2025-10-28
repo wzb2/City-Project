@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://dcb6u1gk4fq5c"]
+[gd_scene load_steps=27 format=4 uid="uid://dcb6u1gk4fq5c"]
 
 [ext_resource type="Script" uid="uid://wa60kgw1nml0" path="res://scripts/player.gd" id="1_vonw3"]
 [ext_resource type="Material" uid="uid://d33b7fqrpf467" path="res://materials/map_material.tres" id="3_f2txt"]
@@ -84,6 +84,9 @@ size = Vector2(5, 22)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8iemx"]
 size = Vector3(13500, 25, 6805.79)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_64w2a"]
+size = Vector3(3395.46, 25, 2144.23)
 
 [node name="Level" type="Node3D"]
 
@@ -427,6 +430,10 @@ shape = SubResource("BoxShape3D_8iemx")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6831, 58, -8193.61)
 shape = SubResource("BoxShape3D_8iemx")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8503.23, 58, -2630.45)
+shape = SubResource("BoxShape3D_64w2a")
 
 [node name="PlaneStartingPos" type="Marker3D" parent="."]
 unique_name_in_owner = true

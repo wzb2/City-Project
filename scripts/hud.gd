@@ -26,7 +26,12 @@ func _process(delta: float) -> void:
 	if player.plane:
 		var move_speed_percentage: float = (player.move_speed - Player.MIN_MOVE_SPEED) / (Player.MAX_MOVE_SPEED - Player.MIN_MOVE_SPEED)
 		player.plane.throttle = move_speed_percentage
-	
+		
+		%TouchScreenButtonUp.action = "w"
+		%TouchScreenButtonDown.action = "s"
+	else:
+		%TouchScreenButtonUp.action = "up"
+		%TouchScreenButtonDown.action = "down"
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:

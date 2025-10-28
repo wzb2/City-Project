@@ -35,7 +35,7 @@ grow_vertical = 2
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
-text = "Welcome to our interactive walking map of the Central Region of Singapore!"
+text = "Welcome to our interactive walking map and flight sim of the Central Region of Singapore!"
 horizontal_alignment = 1
 autowrap_mode = 3
 

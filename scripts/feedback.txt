@@ -5,3 +5,6 @@ Feedback:
 	fix baked lighting so it isnt too shiny
 	
 	Only suggestion I could have at present would be mouselook - arrow keys work, but they're not as intuitive 
+	
+	fix backwards bug
+	make up and down arrows pitch too

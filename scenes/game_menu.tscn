@@ -157,7 +157,12 @@ layout_mode = 2
 theme_override_font_sizes/normal_font_size = 15
 theme_override_font_sizes/bold_font_size = 20
 bbcode_enabled = true
-text = "[b]Flight Simulator[/b]"
+text = "[b]Flight Simulator[/b]
+Note:
+The actual Singapore airport is outside of this map. The flight simulator takes off from the Port of Singapore, which is not an airport, and is only used because it is big and flat. 
+
+Controls: 
+Use the move forward button to pitch down and the move backward button the pitch up. Use the move left and right buttons to roll. Use the move speed slider to adjust throttle. "
 fit_content = true
 
 [node name="EnableFlightsim" type="CheckButton" parent="Panel/VBoxContainer2"]
