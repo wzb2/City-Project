@@ -42,5 +42,9 @@ const SEA_LEVEL_OFFSET: float = 2.5 * GlobalUnits.IRL_METERS_PER_GAME_METER
 
 func upadte_labels() -> void:
 	%AltitudeLabel.text = "Altitude: " + "%05d" % floor(global_position.y - SEA_LEVEL_OFFSET) + "m"
-	%SpeedLabel.text = "Airspeed: " + "%03.1f" % (air_speed * 3.6) + "kph"
+	%SpeedLabel.text = "Airspeed: " + "%03.1f" % (air_speed * 3.6) + "km/h"
 	%BearingLabel.text = "Bearing: " + "%03.1f" % wrapf(global_rotation_degrees.y, -180, 180) + "°"
+	
+	%Ball.global_rotation.x = 0
+	%Ball.global_rotation.z = 0
+	%Ball.global_rotation.y = global_rotation.y

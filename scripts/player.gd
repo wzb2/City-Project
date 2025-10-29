@@ -31,11 +31,9 @@ func _physics_process(delta: float) -> void:
 			%PlaneStartingPos.add_child(plane)
 		
 		if Options.current_flight_sim_perspective == Options.FlightSimPerspective.THIRD:
-			%CameraTransform.position.z = -THIRD_PERSON_OFFSET
-			%CameraTransform.rotation.y = PI
+			%CameraTransform.position.z = THIRD_PERSON_OFFSET
 		else:
 			%CameraTransform.position.z = 0
-			%CameraTransform.rotation.y = 0
 		pass
 		
 		transform = plane.global_transform * Transform3D(Basis.from_euler(relative_rotation), Vector3.ZERO).translated(FLIGHT_SIM_CAMERA_OFFSET)
@@ -61,10 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
 		if event.screen_relative.length() < 150:
 			relative_rotation.y += -event.screen_relative.x * TOUCH_SENSITIVITY
-			if Options.current_mode == Options.Mode.FLIGHT_SIM and Options.current_flight_sim_perspective == Options.FlightSimPerspective.THIRD:
-				relative_rotation.x -= -event.screen_relative.y * TOUCH_SENSITIVITY
-			else:
-				relative_rotation.x += -event.screen_relative.y * TOUCH_SENSITIVITY
+			relative_rotation.x += -event.screen_relative.y * TOUCH_SENSITIVITY
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -74,7 +69,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			move_speed += MOVE_SPEED_INCREMENT
 	
 	relative_rotation.x = clamp(relative_rotation.x, -PI*0.5, PI*0.5)
-	%CameraTransform.rotation.y = 0
 	
 	if Input.is_action_just_pressed("esc"):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
