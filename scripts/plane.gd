@@ -32,5 +32,15 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		
 		%Propeller.rotate(Vector3.FORWARD, current_propeller_rotation_percentage * PROPELLER_MAX_RADIANS_PER_TICK)
 		circle_material.albedo_color = Color(circle_material.albedo_color.r, circle_material.albedo_color.g, circle_material.albedo_color.b, (current_propeller_rotation_percentage - PROPELLER_BLUR_THROTTLE_OFFSET) * MAX_CIRCLE_A)
+		
+		upadte_labels()
 	else:
 		queue_free()
+
+
+const SEA_LEVEL_OFFSET: float = 2.5 * GlobalUnits.IRL_METERS_PER_GAME_METER
+
+func upadte_labels() -> void:
+	%AltitudeLabel.text = "Altitude: " + "%05d" % floor(global_position.y - SEA_LEVEL_OFFSET) + "m"
+	%SpeedLabel.text = "Airspeed: " + "%03.1f" % (air_speed * 3.6) + "kph"
+	%BearingLabel.text = "Bearing: " + "%03.1f" % wrapf(global_rotation_degrees.y, -180, 180) + "°"
